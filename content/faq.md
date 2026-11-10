@@ -15,7 +15,7 @@ faq_schema:
   - question: "How much does it cost?"
     answer: "Chuk Chat costs 20 EUR per month and includes 16 EUR in AI credits."
   - question: "Can I cancel anytime?"
-    answer: "Yes. You can cancel in the app settings or by contacting support, and access continues until the end of the billing period."
+    answer: "Yes. You can cancel in the app settings, by contacting support, or with the cancellation button. Access continues until the end of the billing period."
   - question: "Which platforms are supported?"
     answer: "Chuk Chat is being built for Windows, macOS, Linux, iOS, and Android, with a web app already available."
 ---
@@ -58,11 +58,11 @@ No. We never sell your data to third parties.
 
 ### How do AI credits work?
 
-Different AI models cost different amounts per token. Your €16 monthly credits are used as you chat. Most users find this more than enough for regular use.
+Different AI models cost different amounts per token. Your €16 monthly credits are used as you chat. Most users find this more than enough for regular use. The credits apply to one billing month. Credits that are left at the end of the month expire. We do not move them to the next month.
 
 ### Can I cancel anytime?
 
-Yes. You can cancel your subscription at any time in the app settings or by contacting support. Your access continues until the end of the billing period.
+Yes. You can cancel your subscription at any time in the app settings, by email to support, or with the [Cancel contract here](/en/cancel-contract/) button. Your access and your remaining credits continue until the end of the billing period. For details, see [Withdrawal and Cancellation](/en/cancellation/).
 
 ### What payment methods do you accept?
 

@@ -2356,3 +2356,209 @@ a.h-logo-tile:hover {
         font-size: 52px;
     }
 }
+
+/* ── Legal: highlighted box (e.g. Art. 21 GDPR objection) ── */
+.prose .legal-box {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    background: var(--tile);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 24px 0;
+    color: var(--ink);
+}
+
+.prose .legal-box > *:last-child {
+    margin-bottom: 0;
+}
+
+/* Footer: cancellation button link (§ 312k BGB), must stay easy to see */
+.footer-col a.footer-cancel {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ── Cancel contract page (§ 312k BGB) ── */
+.cx-lead {
+    margin-bottom: 32px;
+}
+
+.cx-card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 40px;
+}
+
+.cx-card:focus {
+    outline: none;
+}
+
+.cx-field {
+    border: 0;
+    margin: 0 0 22px;
+    padding: 0;
+    min-width: 0;
+}
+
+.cx-field > label,
+.cx-field > legend {
+    display: block;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    padding: 0;
+}
+
+.cx-field input[type="text"],
+.cx-field input[type="email"],
+.cx-field input[type="date"],
+.cx-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: var(--bg-color);
+    border: 1px solid var(--border-solid);
+    border-radius: 8px;
+    padding: 11px 14px;
+}
+
+.cx-field input:focus,
+.cx-field textarea:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.cx-field textarea {
+    resize: vertical;
+}
+
+.cx-choice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.cx-choice input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--ink);
+}
+
+.cx-date {
+    margin: 4px 0 0 28px;
+    max-width: 240px;
+}
+
+.cx-hint {
+    font-size: 14px;
+    color: var(--ink-faint);
+    margin: 6px 0 0;
+}
+
+.cx-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.cx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.cx-actions button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+}
+
+.cx-h2 {
+    font-size: 22px;
+    margin: 0 0 16px;
+    color: var(--ink);
+}
+
+.cx-summary {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 8px 20px;
+    margin: 0 0 20px;
+}
+
+.cx-summary dt {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.cx-summary dd {
+    margin: 0;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.cx-summary [hidden] {
+    display: none;
+}
+
+.cx-alert {
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 0 0 16px;
+}
+
+.cx-alert-error {
+    border: 1px solid var(--error);
+    color: var(--error);
+    background: var(--card-bg);
+}
+
+.cx-alert a {
+    color: inherit;
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .cx-card {
+        padding: 20px;
+    }
+    .cx-summary {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .cx-summary dd {
+        margin-bottom: 10px;
+    }
+}
+
+@media print {
+    .nav, .top-bar, .footer, .cx-actions, .cx-more {
+        display: none !important;
+    }
+}
+
+/* Withdrawal function: second area on the cancel page, clearly separated */
+.cx-section {
+    border-top: 2px solid var(--line);
+    padding-top: 40px;
+    margin-top: 16px;
+    scroll-margin-top: calc(var(--top-bar-height) + 16px);
+}
+
+.cx-section-title {
+    font-size: clamp(28px, 4vw, 36px);
+}

@@ -1,26 +1,61 @@
 ---
-title: "Kündigung"
+title: "Widerruf und Kündigung"
 layout: "legal"
 type: "page"
 translationKey: "cancellation"
-updated: "Zuletzt aktualisiert: 23. September 2026"
+updated: "Zuletzt aktualisiert: 10. November 2026"
 ---
 
-## Kündigung des Abonnements
+Diese Seite hat drei Teile: die gesetzliche Widerrufsbelehrung, das Muster-Widerrufsformular und die Kündigung des Abos. Widerruf und Kündigung sind zwei verschiedene Dinge.
 
-Sie können Ihr Abonnement jederzeit kündigen:
+## Widerrufsbelehrung
 
-1. **In der App:** Gehen Sie zu Einstellungen → Abonnement → Kündigen
-2. **Per E-Mail:** Senden Sie eine Kündigungsanfrage an [support@chuk.chat](mailto:support@chuk.chat)
+### Widerrufsrecht
 
-Ihr Abonnement bleibt bis zum Ende des aktuellen Abrechnungszeitraums aktiv. Nach der Kündigung können Sie Ihr verbleibendes KI-Guthaben bis zum Ende dieses Abrechnungszeitraums nutzen. Guthaben, das am Ende des Zeitraums noch übrig ist, verfällt.
+Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.
 
-## Rückerstattung
+Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
 
-Wir gewähren keine Rückerstattungen für Abonnement-Zahlungen. Aber:
+Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Chuk Development, c/o MDC Management#5731, Welserstraße 3, 87463 Dietmannsried, E-Mail: [support@chuk.chat](mailto:support@chuk.chat)) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist. Sie können den Widerruf auch über unsere Widerrufsfunktion erklären: [Vertrag hier widerrufen](/de/kuendigen/#widerruf).
 
-- Ihr verbleibendes KI-Guthaben bleibt bis zum Ende des aktuellen Abrechnungszeitraums nutzbar
-- Bis dahin können Sie den Dienst damit weiter nutzen
-- Guthaben, das am Ende des Abrechnungszeitraums noch übrig ist, verfällt
+Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.
 
-Bei Fragen zu Ihrem Abonnement oder bei Unterstützungsbedarf kontaktieren Sie uns bitte unter [support@chuk.chat](mailto:support@chuk.chat).
+### Folgen des Widerrufs
+
+Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass Sie eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt haben), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.
+
+Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.
+
+*Ende der Widerrufsbelehrung*
+
+## Muster-Widerrufsformular
+
+(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)
+
+- An Chuk Development, c/o MDC Management#5731, Welserstraße 3, 87463 Dietmannsried, E-Mail: [support@chuk.chat](mailto:support@chuk.chat):
+- Hiermit widerrufe(n) ich/wir (\*) den von mir/uns (\*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (\*)/die Erbringung der folgenden Dienstleistung (\*)
+- Bestellt am (\*)/erhalten am (\*)
+- Name des/der Verbraucher(s)
+- Anschrift des/der Verbraucher(s)
+- Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)
+- Datum
+
+(\*) Unzutreffendes streichen.
+
+## Kündigung des Abos
+
+Das Abo läuft jeweils einen Monat und verlängert sich automatisch um einen weiteren Monat. Sie können es jederzeit kündigen. Die Kündigung wirkt zum Ende des laufenden Abrechnungszeitraums. Bis dahin können Sie den Dienst und Ihr restliches KI-Guthaben weiter nutzen.
+
+So kündigen Sie:
+
+1. **In der App** (auch in der Web-App [chat.chuk.chat](https://chat.chuk.chat/)): Einstellungen → Abonnement → Abrechnung verwalten. Dort kündigen Sie im Abrechnungsportal von Stripe.
+2. **Per E-Mail** an [support@chuk.chat](mailto:support@chuk.chat). Bitte nennen Sie die E-Mail-Adresse Ihres Kontos.
+3. **Über den Kündigungsbutton:** [Verträge hier kündigen](/de/kuendigen/). Dafür brauchen Sie kein Login.
+
+### Guthaben und Erstattung
+
+Das KI-Guthaben von 16 € gilt für den jeweiligen Abrechnungszeitraum. Guthaben, das am Ende eines Abrechnungszeitraums nicht verbraucht ist, verfällt. Es wird nicht in den nächsten Zeitraum übertragen und nicht ausgezahlt.
+
+Kündigen Sie das Abo, erstatten wir den bereits gezahlten Beitrag für den laufenden Abrechnungszeitraum nicht anteilig. Ihr gesetzliches Widerrufsrecht (siehe oben) und Ihre sonstigen gesetzlichen Rechte bleiben davon unberührt.
+
+Bei Fragen zu Ihrem Abo schreiben Sie uns an [support@chuk.chat](mailto:support@chuk.chat).

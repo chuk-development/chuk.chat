@@ -1,0 +1,412 @@
+{{ define "main" }}
+{{ $de := eq .Lang "de" }}
+<article class="p-doc cx">
+    <h1 class="p-title">{{ .Params.heading }}</h1>
+    <p class="p-lead cx-lead">{{ .Params.lead }}</p>
+
+    <noscript>
+        <p class="cx-alert cx-alert-error">
+            {{ if $de }}Für dieses Formular braucht Ihr Browser JavaScript. Sie können auch per E-Mail an <a href="mailto:support@chuk.chat">support@chuk.chat</a> kündigen.{{ else }}This form needs JavaScript in your browser. You can also cancel by email to <a href="mailto:support@chuk.chat">support@chuk.chat</a>.{{ end }}
+        </p>
+    </noscript>
+
+    <!-- Step 1: enter the data -->
+    <form class="cx-card" id="cxForm" novalidate>
+        <div class="cx-field">
+            <label for="cxName">{{ if $de }}Ihr Name{{ else }}Your name{{ end }}</label>
+            <input type="text" id="cxName" name="name" autocomplete="name" required maxlength="200">
+        </div>
+
+        <div class="cx-field">
+            <label for="cxEmail">{{ if $de }}E-Mail-Adresse Ihres Kontos{{ else }}Email address of your account{{ end }}</label>
+            <input type="email" id="cxEmail" name="email" autocomplete="email" required maxlength="320">
+            <p class="cx-hint">{{ if $de }}An diese Adresse senden wir die Bestätigung der Kündigung.{{ else }}We send the confirmation of the cancellation to this address.{{ end }}</p>
+        </div>
+
+        <fieldset class="cx-field">
+            <legend>{{ if $de }}Art der Kündigung{{ else }}Type of cancellation{{ end }}</legend>
+            <label class="cx-choice">
+                <input type="radio" name="kind" value="ordinary" checked>
+                <span>{{ if $de }}Ordentliche Kündigung{{ else }}Ordinary cancellation{{ end }}</span>
+            </label>
+            <label class="cx-choice">
+                <input type="radio" name="kind" value="extraordinary">
+                <span>{{ if $de }}Außerordentliche Kündigung aus wichtigem Grund{{ else }}Extraordinary cancellation for good cause{{ end }}</span>
+            </label>
+        </fieldset>
+
+        <div class="cx-field" id="cxReasonWrap" hidden>
+            <label for="cxReason">{{ if $de }}Grund für die außerordentliche Kündigung{{ else }}Reason for the extraordinary cancellation{{ end }}</label>
+            <textarea id="cxReason" name="reason" rows="4" maxlength="2000"></textarea>
+        </div>
+
+        <fieldset class="cx-field">
+            <legend>{{ if $de }}Gewünschter Zeitpunkt{{ else }}Requested date{{ end }}</legend>
+            <label class="cx-choice">
+                <input type="radio" name="effective" value="next_possible" checked>
+                <span>{{ if $de }}Zum nächstmöglichen Zeitpunkt{{ else }}At the next possible date{{ end }}</span>
+            </label>
+            <label class="cx-choice">
+                <input type="radio" name="effective" value="date">
+                <span>{{ if $de }}Zu einem bestimmten Datum{{ else }}On a specific date{{ end }}</span>
+            </label>
+            <div class="cx-date" id="cxDateWrap" hidden>
+                <label for="cxDate" class="cx-sr">{{ if $de }}Datum{{ else }}Date{{ end }}</label>
+                <input type="date" id="cxDate" name="date">
+            </div>
+        </fieldset>
+
+        <p class="cx-alert cx-alert-error" id="cxFormError" role="alert" hidden></p>
+
+        <div class="cx-actions">
+            <button type="submit" class="btn-primary">{{ if $de }}Weiter zur Bestätigung{{ else }}Continue to confirmation{{ end }}</button>
+        </div>
+    </form>
+
+    <!-- Step 2: check and confirm -->
+    <section class="cx-card" id="cxConfirm" hidden aria-labelledby="cxConfirmTitle">
+        <h2 id="cxConfirmTitle" class="cx-h2">{{ if $de }}Bitte prüfen Sie Ihre Angaben{{ else }}Please check your data{{ end }}</h2>
+        <dl class="cx-summary">
+            <dt>{{ if $de }}Name{{ else }}Name{{ end }}</dt><dd id="cxSumName"></dd>
+            <dt>{{ if $de }}E-Mail{{ else }}Email{{ end }}</dt><dd id="cxSumEmail"></dd>
+            <dt>{{ if $de }}Art der Kündigung{{ else }}Type of cancellation{{ end }}</dt><dd id="cxSumKind"></dd>
+            <dt id="cxSumReasonLabel">{{ if $de }}Grund{{ else }}Reason{{ end }}</dt><dd id="cxSumReason"></dd>
+            <dt>{{ if $de }}Zeitpunkt{{ else }}Date{{ end }}</dt><dd id="cxSumEffective"></dd>
+        </dl>
+
+        <p class="cx-alert cx-alert-error" id="cxSendError" role="alert" hidden></p>
+
+        <div class="cx-actions">
+            <button type="button" class="btn-secondary" id="cxBack">{{ if $de }}Angaben ändern{{ else }}Change data{{ end }}</button>
+            <button type="button" class="btn-primary" id="cxSubmit">{{ if $de }}jetzt kündigen{{ else }}cancel now{{ end }}</button>
+        </div>
+    </section>
+
+    <!-- Step 3: receipt -->
+    <section class="cx-card" id="cxDone" hidden aria-labelledby="cxDoneTitle" tabindex="-1">
+        <h2 id="cxDoneTitle" class="cx-h2">{{ if $de }}Ihre Kündigung ist eingegangen{{ else }}We received your cancellation{{ end }}</h2>
+        <p>{{ if $de }}Ihre Kündigung ist eingegangen. Die Bestätigung kommt per E-Mail an die angegebene Adresse.{{ else }}We received your cancellation. The confirmation comes by email to the address that you gave.{{ end }}</p>
+        <dl class="cx-summary">
+            <dt>{{ if $de }}Eingang{{ else }}Received{{ end }}</dt><dd id="cxDoneAt"></dd>
+            <dt>{{ if $de }}Name{{ else }}Name{{ end }}</dt><dd id="cxDoneName"></dd>
+            <dt>{{ if $de }}E-Mail{{ else }}Email{{ end }}</dt><dd id="cxDoneEmail"></dd>
+            <dt>{{ if $de }}Art der Kündigung{{ else }}Type of cancellation{{ end }}</dt><dd id="cxDoneKind"></dd>
+            <dt id="cxDoneReasonLabel">{{ if $de }}Grund{{ else }}Reason{{ end }}</dt><dd id="cxDoneReason"></dd>
+            <dt>{{ if $de }}Zeitpunkt{{ else }}Date{{ end }}</dt><dd id="cxDoneEffective"></dd>
+        </dl>
+        <p class="cx-hint">{{ if $de }}Sie können diese Seite als Nachweis speichern oder drucken.{{ else }}You can save or print this page as a record.{{ end }}</p>
+        <div class="cx-actions">
+            <button type="button" class="btn-secondary" id="cxPrint">{{ if $de }}Seite drucken oder speichern{{ else }}Print or save this page{{ end }}</button>
+        </div>
+    </section>
+
+    <!-- Withdrawal function (Art. 11a Directive 2011/83/EU) -->
+    <section class="cx-section" id="{{ if $de }}widerruf{{ else }}withdraw{{ end }}" aria-labelledby="wdTitle">
+        <h2 class="p-title cx-section-title" id="wdTitle">{{ if $de }}Vertrag hier widerrufen{{ else }}Withdraw from contract here{{ end }}</h2>
+        <p class="p-lead cx-lead">{{ if $de }}Hier widerrufen Sie Ihren Vertrag innerhalb der Widerrufsfrist von 14 Tagen. Der Widerruf ist etwas anderes als die Kündigung oben. Einzelheiten stehen in der <a href="/de/cancellation/">Widerrufsbelehrung</a>.{{ else }}Here you withdraw from your contract within the 14-day withdrawal period. Withdrawal is not the same as the cancellation above. For details, see the <a href="/en/cancellation/">withdrawal information</a>.{{ end }}</p>
+
+        <form class="cx-card" id="wdForm" novalidate>
+            <div class="cx-field">
+                <label for="wdName">{{ if $de }}Ihr Name{{ else }}Your name{{ end }}</label>
+                <input type="text" id="wdName" name="name" autocomplete="name" required maxlength="200">
+            </div>
+            <div class="cx-field">
+                <label for="wdEmail">{{ if $de }}E-Mail-Adresse Ihres Kontos{{ else }}Email address of your account{{ end }}</label>
+                <input type="email" id="wdEmail" name="email" autocomplete="email" required maxlength="320">
+                <p class="cx-hint">{{ if $de }}Damit finden wir Ihren Vertrag. An diese Adresse senden wir die Bestätigung des Widerrufs.{{ else }}We use this address to find your contract. We send the confirmation of the withdrawal to this address.{{ end }}</p>
+            </div>
+            <div class="cx-field">
+                <label for="wdNote">{{ if $de }}Hinweis (optional){{ else }}Note (optional){{ end }}</label>
+                <textarea id="wdNote" name="reason" rows="3" maxlength="2000"></textarea>
+            </div>
+            <p class="cx-alert cx-alert-error" id="wdFormError" role="alert" hidden></p>
+            <div class="cx-actions">
+                <button type="submit" class="btn-primary">{{ if $de }}Weiter zur Bestätigung{{ else }}Continue to confirmation{{ end }}</button>
+            </div>
+        </form>
+
+        <section class="cx-card" id="wdConfirm" hidden aria-labelledby="wdConfirmTitle">
+            <h3 id="wdConfirmTitle" class="cx-h2">{{ if $de }}Bitte prüfen Sie Ihre Angaben{{ else }}Please check your data{{ end }}</h3>
+            <dl class="cx-summary">
+                <dt>Name</dt><dd id="wdSumName"></dd>
+                <dt>{{ if $de }}E-Mail{{ else }}Email{{ end }}</dt><dd id="wdSumEmail"></dd>
+                <dt id="wdSumNoteLabel">{{ if $de }}Hinweis{{ else }}Note{{ end }}</dt><dd id="wdSumNote"></dd>
+            </dl>
+            <p class="cx-alert cx-alert-error" id="wdSendError" role="alert" hidden></p>
+            <div class="cx-actions">
+                <button type="button" class="btn-secondary" id="wdBack">{{ if $de }}Angaben ändern{{ else }}Change data{{ end }}</button>
+                <button type="button" class="btn-primary" id="wdSubmit">{{ if $de }}Widerruf bestätigen{{ else }}Confirm withdrawal{{ end }}</button>
+            </div>
+        </section>
+
+        <section class="cx-card" id="wdDone" hidden aria-labelledby="wdDoneTitle" tabindex="-1">
+            <h3 id="wdDoneTitle" class="cx-h2">{{ if $de }}Ihr Widerruf ist eingegangen{{ else }}We received your withdrawal{{ end }}</h3>
+            <p>{{ if $de }}Ihr Widerruf ist eingegangen. Die Bestätigung kommt per E-Mail an die angegebene Adresse.{{ else }}We received your withdrawal. The confirmation comes by email to the address that you gave.{{ end }}</p>
+            <dl class="cx-summary">
+                <dt>{{ if $de }}Eingang{{ else }}Received{{ end }}</dt><dd id="wdDoneAt"></dd>
+                <dt>Name</dt><dd id="wdDoneName"></dd>
+                <dt>{{ if $de }}E-Mail{{ else }}Email{{ end }}</dt><dd id="wdDoneEmail"></dd>
+                <dt id="wdDoneNoteLabel">{{ if $de }}Hinweis{{ else }}Note{{ end }}</dt><dd id="wdDoneNote"></dd>
+            </dl>
+            <p class="cx-hint">{{ if $de }}Sie können diese Seite als Nachweis speichern oder drucken.{{ else }}You can save or print this page as a record.{{ end }}</p>
+            <div class="cx-actions">
+                <button type="button" class="btn-secondary" data-cx-print>{{ if $de }}Seite drucken oder speichern{{ else }}Print or save this page{{ end }}</button>
+            </div>
+        </section>
+    </section>
+
+    <div class="prose cx-more">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}
+
+{{ define "scripts" }}
+{{ $de := eq .Lang "de" }}
+<script>
+(function () {
+    'use strict';
+
+    var API = 'https://api.chuk.chat/v1/contract/cancel';
+    var LANG = '{{ .Lang }}';
+    var T = {
+        kindOrdinary: '{{ if $de }}Ordentliche Kündigung{{ else }}Ordinary cancellation{{ end }}',
+        kindExtra: '{{ if $de }}Außerordentliche Kündigung aus wichtigem Grund{{ else }}Extraordinary cancellation for good cause{{ end }}',
+        nextPossible: '{{ if $de }}Zum nächstmöglichen Zeitpunkt{{ else }}At the next possible date{{ end }}',
+        errName: '{{ if $de }}Bitte geben Sie Ihren Namen an.{{ else }}Please enter your name.{{ end }}',
+        errEmail: '{{ if $de }}Bitte geben Sie eine gültige E-Mail-Adresse an.{{ else }}Please enter a valid email address.{{ end }}',
+        errReason: '{{ if $de }}Bitte geben Sie den Grund für die außerordentliche Kündigung an.{{ else }}Please enter the reason for the extraordinary cancellation.{{ end }}',
+        errDate: '{{ if $de }}Bitte wählen Sie ein Datum ab heute.{{ else }}Please select a date from today on.{{ end }}',
+        sending: '{{ if $de }}Wird gesendet …{{ else }}Sending …{{ end }}',
+        submit: '{{ if $de }}jetzt kündigen{{ else }}cancel now{{ end }}',
+        errSend: '{{ if $de }}Ihre Kündigung konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder kündigen Sie per E-Mail an {{ else }}We could not send your cancellation. Please try again, or cancel by email to {{ end }}'
+    };
+
+    var form = document.getElementById('cxForm');
+    var confirmBox = document.getElementById('cxConfirm');
+    var doneBox = document.getElementById('cxDone');
+    var formError = document.getElementById('cxFormError');
+    var sendError = document.getElementById('cxSendError');
+    var reasonWrap = document.getElementById('cxReasonWrap');
+    var dateWrap = document.getElementById('cxDateWrap');
+    var dateInput = document.getElementById('cxDate');
+    var submitBtn = document.getElementById('cxSubmit');
+    var payload = null;
+    var sending = false;
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    var today = isoDate(new Date());
+    dateInput.min = today;
+
+    function radioValue(name) {
+        var el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? el.value : '';
+    }
+
+    function syncVisibility() {
+        reasonWrap.hidden = radioValue('kind') !== 'extraordinary';
+        dateWrap.hidden = radioValue('effective') !== 'date';
+    }
+    form.addEventListener('change', syncVisibility);
+    syncVisibility();
+
+    function showError(el, text) {
+        el.textContent = text;
+        el.hidden = false;
+    }
+
+    function formatDate(iso) {
+        var p = iso.split('-');
+        return LANG === 'de' ? p[2] + '.' + p[1] + '.' + p[0] : iso;
+    }
+
+    function effectiveLabel(effective) {
+        return effective === 'next_possible' ? T.nextPossible : formatDate(effective);
+    }
+
+    function fill(prefix, data) {
+        document.getElementById(prefix + 'Name').textContent = data.name;
+        document.getElementById(prefix + 'Email').textContent = data.email;
+        document.getElementById(prefix + 'Kind').textContent = data.kind === 'extraordinary' ? T.kindExtra : T.kindOrdinary;
+        var hasReason = data.kind === 'extraordinary';
+        document.getElementById(prefix + 'ReasonLabel').hidden = !hasReason;
+        var reasonEl = document.getElementById(prefix + 'Reason');
+        reasonEl.hidden = !hasReason;
+        reasonEl.textContent = data.reason;
+        document.getElementById(prefix + 'Effective').textContent = effectiveLabel(data.effective);
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formError.hidden = true;
+
+        var name = form.elements.name.value.trim();
+        var email = form.elements.email.value.trim();
+        var kind = radioValue('kind');
+        var reason = kind === 'extraordinary' ? form.elements.reason.value.trim() : '';
+        var effective = radioValue('effective') === 'date' ? dateInput.value : 'next_possible';
+
+        if (!name) { showError(formError, T.errName); form.elements.name.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError(formError, T.errEmail); form.elements.email.focus(); return; }
+        if (kind === 'extraordinary' && !reason) { showError(formError, T.errReason); form.elements.reason.focus(); return; }
+        if (effective !== 'next_possible' && (!/^\d{4}-\d{2}-\d{2}$/.test(effective) || effective < today)) {
+            showError(formError, T.errDate); dateInput.focus(); return;
+        }
+
+        payload = { name: name, email: email, kind: kind, reason: reason, effective: effective, lang: LANG };
+        fill('cxSum', payload);
+        sendError.hidden = true;
+        form.hidden = true;
+        confirmBox.hidden = false;
+        confirmBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('cxBack').addEventListener('click', function () {
+        confirmBox.hidden = true;
+        form.hidden = false;
+        form.elements.name.focus();
+    });
+
+    function failSend() {
+        sendError.textContent = T.errSend;
+        var a = document.createElement('a');
+        a.href = 'mailto:support@chuk.chat';
+        a.textContent = 'support@chuk.chat';
+        sendError.appendChild(a);
+        sendError.appendChild(document.createTextNode('.'));
+        sendError.hidden = false;
+    }
+
+    submitBtn.addEventListener('click', function () {
+        if (!payload || sending) { return; }
+        sending = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = T.sending;
+        sendError.hidden = true;
+
+        fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            credentials: 'omit'
+        }).then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+                if (!res.ok || !data || data.ok !== true) { throw new Error('rejected'); }
+            });
+        }).then(function () {
+            var now = new Date();
+            var at = now.toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+            });
+            document.getElementById('cxDoneAt').textContent = at;
+            fill('cxDone', payload);
+            confirmBox.hidden = true;
+            doneBox.hidden = false;
+            doneBox.focus();
+            doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }).catch(function () {
+            failSend();
+        }).then(function () {
+            sending = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = T.submit;
+        });
+    });
+
+    document.getElementById('cxPrint').addEventListener('click', function () { window.print(); });
+
+    // ── Withdrawal function (Art. 11a Directive 2011/83/EU) ──
+    var W = {
+        submit: '{{ if $de }}Widerruf bestätigen{{ else }}Confirm withdrawal{{ end }}',
+        errSend: '{{ if $de }}Ihr Widerruf konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder widerrufen Sie per E-Mail an {{ else }}We could not send your withdrawal. Please try again, or withdraw by email to {{ end }}'
+    };
+    var wdForm = document.getElementById('wdForm');
+    var wdConfirm = document.getElementById('wdConfirm');
+    var wdDone = document.getElementById('wdDone');
+    var wdFormError = document.getElementById('wdFormError');
+    var wdSendError = document.getElementById('wdSendError');
+    var wdSubmit = document.getElementById('wdSubmit');
+    var wdPayload = null;
+    var wdSending = false;
+
+    function wdFill(prefix, data) {
+        document.getElementById(prefix + 'Name').textContent = data.name;
+        document.getElementById(prefix + 'Email').textContent = data.email;
+        var hasNote = !!data.reason;
+        document.getElementById(prefix + 'NoteLabel').hidden = !hasNote;
+        var noteEl = document.getElementById(prefix + 'Note');
+        noteEl.hidden = !hasNote;
+        noteEl.textContent = data.reason;
+    }
+
+    wdForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        wdFormError.hidden = true;
+        var name = wdForm.elements.name.value.trim();
+        var email = wdForm.elements.email.value.trim();
+        var reason = wdForm.elements.reason.value.trim();
+        if (!name) { showError(wdFormError, T.errName); wdForm.elements.name.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError(wdFormError, T.errEmail); wdForm.elements.email.focus(); return; }
+        wdPayload = { name: name, email: email, kind: 'withdrawal', reason: reason, lang: LANG };
+        wdFill('wdSum', wdPayload);
+        wdSendError.hidden = true;
+        wdForm.hidden = true;
+        wdConfirm.hidden = false;
+        wdConfirm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('wdBack').addEventListener('click', function () {
+        wdConfirm.hidden = true;
+        wdForm.hidden = false;
+        wdForm.elements.name.focus();
+    });
+
+    wdSubmit.addEventListener('click', function () {
+        if (!wdPayload || wdSending) { return; }
+        wdSending = true;
+        wdSubmit.disabled = true;
+        wdSubmit.textContent = T.sending;
+        wdSendError.hidden = true;
+        fetch(API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(wdPayload),
+            credentials: 'omit'
+        }).then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (data) {
+                if (!res.ok || !data || data.ok !== true) { throw new Error('rejected'); }
+            });
+        }).then(function () {
+            document.getElementById('wdDoneAt').textContent = new Date().toLocaleString(LANG === 'de' ? 'de-DE' : 'en-GB', {
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short'
+            });
+            wdFill('wdDone', wdPayload);
+            wdConfirm.hidden = true;
+            wdDone.hidden = false;
+            wdDone.focus();
+            wdDone.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }).catch(function () {
+            wdSendError.textContent = W.errSend;
+            var a = document.createElement('a');
+            a.href = 'mailto:support@chuk.chat';
+            a.textContent = 'support@chuk.chat';
+            wdSendError.appendChild(a);
+            wdSendError.appendChild(document.createTextNode('.'));
+            wdSendError.hidden = false;
+        }).then(function () {
+            wdSending = false;
+            wdSubmit.disabled = false;
+            wdSubmit.textContent = W.submit;
+        });
+    });
+
+    var printBtns = document.querySelectorAll('[data-cx-print]');
+    for (var i = 0; i < printBtns.length; i++) {
+        printBtns[i].addEventListener('click', function () { window.print(); });
+    }
+})();
+</script>
+{{ end }}

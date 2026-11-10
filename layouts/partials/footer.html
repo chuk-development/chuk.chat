@@ -24,6 +24,8 @@
             <a href="{{ "terms" | relLangURL }}">{{ if $de }}AGB{{ else }}Terms{{ end }}</a>
             <a href="{{ "cancellation" | relLangURL }}">{{ if $de }}Widerruf{{ else }}Cancellation{{ end }}</a>
             <a href="{{ "impressum" | relLangURL }}">Impressum</a>
+            <a class="footer-cancel" href="{{ if $de }}/de/kuendigen/{{ else }}/en/cancel-contract/{{ end }}">{{ if $de }}Verträge hier kündigen{{ else }}Cancel contract here{{ end }}</a>
+            <a class="footer-cancel" href="{{ if $de }}/de/kuendigen/#widerruf{{ else }}/en/cancel-contract/#withdraw{{ end }}">{{ if $de }}Vertrag hier widerrufen{{ else }}Withdraw from contract here{{ end }}</a>
         </div>
         <div class="footer-col">
             <p class="footer-head">Open Source</p>

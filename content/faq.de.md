@@ -15,7 +15,7 @@ faq_schema:
   - question: "Wie viel kostet Chuk Chat?"
     answer: "Chuk Chat kostet 20 EUR pro Monat und enthält 16 EUR KI-Guthaben."
   - question: "Kann ich jederzeit kündigen?"
-    answer: "Ja. Du kannst jederzeit in den App-Einstellungen oder über den Support kündigen."
+    answer: "Ja. Du kannst jederzeit in den App-Einstellungen, über den Support oder über den Kündigungsbutton kündigen. Die Kündigung wirkt zum Ende des Abrechnungszeitraums."
   - question: "Welche Plattformen werden unterstützt?"
     answer: "Chuk Chat wird für Windows, macOS, Linux, iOS und Android entwickelt, und die Web-App ist bereits verfügbar."
 ---
@@ -58,11 +58,11 @@ Nein. Wir verkaufen niemals deine Daten an Dritte.
 
 ### Wie funktioniert das KI-Guthaben?
 
-Verschiedene KI-Modelle kosten unterschiedliche Beträge pro Token. Dein monatliches Guthaben von €16 wird beim Chatten verwendet. Die meisten Nutzer finden dies mehr als ausreichend für normale Nutzung.
+Verschiedene KI-Modelle kosten unterschiedliche Beträge pro Token. Dein monatliches Guthaben von €16 wird beim Chatten verwendet. Die meisten Nutzer finden dies mehr als ausreichend für normale Nutzung. Das Guthaben gilt für den jeweiligen Abrechnungsmonat: was am Ende übrig ist, verfällt und wird nicht in den nächsten Monat übertragen.
 
 ### Kann ich jederzeit kündigen?
 
-Ja. Du kannst dein Abonnement jederzeit in den App-Einstellungen oder durch Kontaktaufnahme mit dem Support kündigen. Dein Zugang bleibt bis zum Ende des Abrechnungszeitraums bestehen.
+Ja. Du kannst dein Abonnement jederzeit in den App-Einstellungen, per E-Mail an den Support oder über den Kündigungsbutton [Verträge hier kündigen](/de/kuendigen/) kündigen. Dein Zugang und dein restliches Guthaben bleiben bis zum Ende des Abrechnungszeitraums bestehen. Details stehen unter [Widerruf und Kündigung](/de/cancellation/).
 
 ### Welche Zahlungsmethoden akzeptiert ihr?
 
