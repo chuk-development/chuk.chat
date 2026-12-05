@@ -85,18 +85,25 @@
             .then((r) => r.ok ? r.json() : Promise.reject())
             .then((release) => {
                 const assets = Array.isArray(release.assets) ? release.assets : [];
-                const aliasByAsset = {
-                    'chuk_chat-android-armv8.apk': 'android-arm64.apk',
-                    'chuk_chat-android-armv7.apk': 'android-arm32.apk'
+                const names = assets.map((a) => a && a.name).filter((n) => typeof n === 'string');
+                const urlOf = (name) => assets.find((a) => a.name === name).browser_download_url;
+                // Stable name -> suffix of the versioned file (the APKs carry their real ABI name).
+                const suffixByAsset = {
+                    'chuk_chat-android-armv8.apk': '-android-arm64-v8a.apk',
+                    'chuk_chat-android-armv7.apk': '-android-armeabi-v7a.apk',
+                    'chuk_chat-android-x64.apk': '-android-x86_64.apk'
                 };
                 links.forEach((link) => {
-                    const requestedAsset = link.getAttribute('data-github-asset');
-                    if (!requestedAsset) return;
-                    const mappedAsset = aliasByAsset[requestedAsset] || requestedAsset;
-                    const suffix = mappedAsset.startsWith('chuk_chat-') ? mappedAsset.slice('chuk_chat-'.length) : mappedAsset;
-                    const matched = assets.find((a) => typeof a.name === 'string' && a.name.endsWith(suffix));
-                    if (matched && typeof matched.browser_download_url === 'string') {
-                        link.href = matched.browser_download_url;
+                    const requested = link.getAttribute('data-github-asset');
+                    if (!requested) return;
+                    const suffix = suffixByAsset[requested] || '-' + requested.replace(/^chuk_chat-/, '');
+                    const name = names.includes(requested) ? requested : names.find((n) => n.endsWith(suffix));
+                    if (name) {
+                        link.href = urlOf(name);
+                    } else if (link.classList.contains('dl-card-cta')) {
+                        link.href = release.html_url || 'https://github.com/chuk-development/chuk_chat/releases/latest';
+                    } else {
+                        link.hidden = true;
                     }
                 });
             })
